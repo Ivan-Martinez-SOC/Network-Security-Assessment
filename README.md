@@ -73,5 +73,12 @@ List of some critical Vulnerabilities found:
 
 ## Mitigation Recommendations
 
+#### Patch Systems
+<p> Check updates for apps and software to ensure the system is up to date with patches. It is also important to have a routine to check for OS updates. The Ubuntu OS this system is running is at EOL meaning it is no longer being supported by its developers. New vulnerabilities are found every day so its important to upgrade the system OS to a version that is being continuously updated with new security updates.</p>
+
 #### Hardening Techniques
-<p> Consider disabling unused ports and services. If possible uninstall them. From the nmap scan conducted in the adversary simulation, the ssh service is running in the system. Therefore, services such as rlogin should be disabled and ssh should be used alternatively. </p>
+<p> Consider disabling unused ports and services. If possible uninstall them. From the nmap scan conducted in the adversary simulation, the ssh service is running in the system. Therefore, services such as rlogin and rexec should be disabled and ssh should be used alternatively. </p>
+
+#### Secure Coding
+
+<p> Implement appropriate controls and enforce input validation in apps. Doing this ensures proper inputs and controls are in place so that the systems ruby code is not exploited in the system. </p>
