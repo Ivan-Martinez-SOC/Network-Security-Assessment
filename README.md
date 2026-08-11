@@ -46,10 +46,15 @@ List of some Vulnerabilities found:
 
 ## Adversary Simulation
 
-<p>Add Nmap scan and analysis here</p>
+<p>In this section, I will be conducting a adversary simulation on the Metasploitable Machine.</p>
 
-<img width="584" height="542" alt="image" src="https://github.com/user-attachments/assets/64db2092-97ab-4f26-a4db-a18a141f0dc1" />
+#### Nmap Scan
 
+<p> Starting this simulation, the adversary knows the Metasploitable system is connected with the 169.254.254.176 address and their objective is to gain initial access to the system to laterally move to other systems in the organization. I will first do a nmap scan on the  this by using nmap on my Kali VM. In the MITRE ATT&CK framework, this is the Discovery phase. </p>
+<img width="484" height="442" alt="image" src="https://github.com/user-attachments/assets/64db2092-97ab-4f26-a4db-a18a141f0dc1" />
+
+
+#### Initial Access - Exploitation of Remote Services
 <p>Under the same Kali Linux VM, I will demonstrate exploiting the rlogin passwordless login vulnerability using the metasploit-framework app. 
   This vulnerability allows an attacker to remote into a systems root login without needing to use a password. In the following screenshot, I will be using the rlogin authentication scanner tool to exploit the server. I set my username as root and my password as test (but setting the password is not necessary for this exploit). I also set the rlogin host to the Metasploitable machine which for this project will be 169.254.254.196 address. Running the tool after setting these parameters showcased that I was able to get a hit using this exploit to login to the host using root and no password.</p>
 
