@@ -1,8 +1,9 @@
 # Adversary Simulation and Vulnerability Assessment
+#### Tools: Kali Linux, OpenVAS, Nmap, Metasploit 
 
-The following project was conducted in a isolated controlled environment. 
 
 > [!CAUTION]
+> The following project was conducted in a isolated controlled environment. <br>
 > Do not do any of the following without discussing the scope of testing and being granted written permission.
 
 ## Table of Contents
@@ -29,11 +30,11 @@ The following project was conducted in a isolated controlled environment.
 <p>Under the Kali Linux VM, I ran OpenVAS and I conducted a vulnerability scan on the vulnerable server.</p>
 <p>The following are the results of my scan. </p>
 
-<img width="1919" height="942" alt="a1" src="https://github.com/user-attachments/assets/c411f1d2-e6e8-4a23-abae-d8dd7ce72fe4" />
+<img width="500" height="300" alt="a1" src="https://github.com/user-attachments/assets/c411f1d2-e6e8-4a23-abae-d8dd7ce72fe4" />
 
-<img width="1708" height="342" alt="screenshot cd4" src="https://github.com/user-attachments/assets/9040c90e-0779-4859-81bd-aaaa738b3bcc" />
+<img width="500" height="180" alt="screenshot cd4" src="https://github.com/user-attachments/assets/9040c90e-0779-4859-81bd-aaaa738b3bcc" />
 
-<img width="1917" height="981" alt="a3" src="https://github.com/user-attachments/assets/df9aac6f-6af6-4b23-9d57-53b0ee252d6e" />
+<img width="500" height="300" alt="a3" src="https://github.com/user-attachments/assets/df9aac6f-6af6-4b23-9d57-53b0ee252d6e" />
 
 
 List of some Vulnerabilities found:
@@ -46,24 +47,28 @@ List of some Vulnerabilities found:
 
 ## Adversary Simulation
 
-<p>In this section, I will be conducting a adversary simulation on the Metasploitable Machine.</p>
+<p>In this section, I will be conducting a adversary simulation on the Metasploitable Machine. For this simulation, the adversary knows the Metasploitable system is connected with the 169.254.254.176 address. The main objective is to gain initial access to the system to laterally move to other systems in the organization.</p>
 
 #### Nmap Scan
 
-<p> Starting this simulation, the adversary knows the Metasploitable system is connected with the 169.254.254.176 address and their objective is to gain initial access to the system to laterally move to other systems in the organization. I will first do a nmap scan on the  this by using nmap on my Kali VM. In the MITRE ATT&CK framework, this is the Discovery phase. </p>
-<img width="484" height="442" alt="image" src="https://github.com/user-attachments/assets/64db2092-97ab-4f26-a4db-a18a141f0dc1" />
+<p> Knowing what to scan, the nmap tool will be used to find open ports and vulnerabilities to exploit on the system. A nmap SYN scan will be conducted to make less noise in the network. In the Cyber Kill Chain, this is in the reconnaissance phase. But for the MITRE ATT&CK framework, this is in the Discovery phase. </p>
 
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/64db2092-97ab-4f26-a4db-a18a141f0dc1" />
 
-#### Initial Access - Exploitation of Remote Services
-<p>Under the same Kali Linux VM, I will demonstrate exploiting the rlogin passwordless login vulnerability using the metasploit-framework app. 
-  This vulnerability allows an attacker to remote into a systems root login without needing to use a password. In the following screenshot, I will be using the rlogin authentication scanner tool to exploit the server. I set my username as root and my password as test (but setting the password is not necessary for this exploit). I also set the rlogin host to the Metasploitable machine which for this project will be 169.254.254.196 address. Running the tool after setting these parameters showcased that I was able to get a hit using this exploit to login to the host using root and no password.</p>
+<p>We can see that a variety of ports are open in the system. Knowing this information, we will plan out and execute some attack vectors. </p>
 
-<img width="975" height="237" alt="image" src="https://github.com/user-attachments/assets/8fc7c03d-7d0c-4f0f-924f-4844540c742f" />
+#### Exploiting rlogin
+<p>In this part, I will demonstrate exploiting the rlogin passwordless login vulnerability using metasploit. This vulnerability allows an attacker to remote into a systems root login without needing to use a password. In the Cyber Kill Chain, this is the exploitation phase. But for the MITRE ATT&CK framework, this is the initial access phase.</p>
+<p>After reviewing the nmap results, I can see that the login port 513 is open in the system so the rlogin service is running in the system. In the following screenshot, I will be using the rlogin authentication scanner tool to exploit that service in the system. I set my username as root and my password as test (but setting the password is not necessary for this exploit). I also set the rlogin host to the Metasploitable machine which for this project will be 169.254.254.196 address. Running the tool after setting these parameters showcased that I was able to get a shell execution in the target system meaning I got command-line access to the system by using this exploit to login to the host using root and no password.</p>
 
-<p>After a successful exploit attempt was achieved, I went ahead and remote logged into the Metasploitable machine. Now I have root access to the machine. </p>
+<img width="400" height="130" alt="image" src="https://github.com/user-attachments/assets/8fc7c03d-7d0c-4f0f-924f-4844540c742f" />
 
-<img width="975" height="734" alt="b4 2" src="https://github.com/user-attachments/assets/bbb8724f-4e81-4916-9ab4-b122423e67de" />
+<p>After a successful exploit attempt was achieved, I went ahead and logged into the Metasploitable machine remotely from the Kali VM. Now I have root access to the machine. </p>
 
-<p>Add more exploits here</p>
+<img width="400" height="300" alt="b4 2" src="https://github.com/user-attachments/assets/bbb8724f-4e81-4916-9ab4-b122423e67de" />
+
 
 ## Mitigation Recommendations
+
+#### Hardening Techniques
+<p> Consider disabling unused ports and services. If possible uninstall them. From the nmap scan conducted in the adversary simulation, the ssh service is running in the system. Therefore, services such as rlogin should be disabled and ssh should be used alternatively. </p>
