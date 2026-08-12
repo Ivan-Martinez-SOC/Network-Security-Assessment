@@ -125,5 +125,5 @@ In this section, I will be going over mitigation strategies to address the criti
 ## Resources
 https://openvas.org/ <br>
 https://attack.mitre.org/ <br>
-https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html
+https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html <br>
 
