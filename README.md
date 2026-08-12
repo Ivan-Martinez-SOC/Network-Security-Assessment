@@ -55,30 +55,75 @@
 <p>The following are the results of my scan. </p>
 
 <img width="500" height="150" alt="screenshot cd4" src="https://github.com/user-attachments/assets/9040c90e-0779-4859-81bd-aaaa738b3bcc" />
-<p> The scan results showed a total of 159 results. Out of the total results, 13 of them are critical and 9 are high. </p>
-
-> [!IMPORTANT]
-> Depending on the organization asset, not all scanned vulnerabilities need to be addressed and may need workarounds instead. Addressing vulnerabilities may result in issues with organizations operations or breaking the system. Evaluate the risks with your organization's goals before implementing mitigations to any organizational systems.
+<p> The scan results showed a total of 159 results. Out of the total results, 13 of them are critical and 9 are high. For medium there are 40 results and for low there are 5 results. It is important to address the critical vulnerabilities because those vulnerabilities are really easy for the attacker to execute and the impact of the damage they can cause can be catastrophic. </p>
 
 <img width="500" height="300" alt="a3" src="https://github.com/user-attachments/assets/df9aac6f-6af6-4b23-9d57-53b0ee252d6e" />
 
 
-List of some critical Vulnerabilities found:
-- Operating System (OS) End of Life (EOL) Detection
-- Possible Backdoor: Ingreslock
-- The rexec service is running
-- TWiki < 4.2.4 Multiple XSS / Command Execution Vulnerabilities
-- Distributed Ruby (dRuby/DRb) Multiple RCE Vulnerabilities
-- rlogin Passwordless Login
+I will be covering only critical vulnerabilities in this project for now. Here is a list of the vulnerabilities found and will go over mitigation strategies for each of them in the next section.
+| Vulnerability | Severity | QoD | Location |
+| ------------- | -------- | --- | -------- |
+| Operating System (OS) End of Life (EOL) Detection | 10.0 | 80% | general/tcp |
+| Possible Backdoor: Ingreslock | 10.0 | 99% | 1524/tcp |
+| The rexec service is running | 10.0 | 80% | 512/tcp |
+| TWiki < 4.2.4 Multiple XSS / Command Execution Vulnerabilities | 10.0 | 80% | 80/tcp |
+| Distributed Ruby (dRuby/DRb) Multiple RCE Vulnerabilities | 10.0 | 99% | 8787/tcp |
+| rlogin Passwordless Login | 10.0 | 80% | 513/tcp |
+| vsftpd Compromised Source Packages Backdoor Vulnerability | 9.8 | 99% | 6200/tcp & 21/tcp |
+| MySQL / MariaDB Default Credentials | 9.8 | 95% | 3306/tcp |
+| Apache Tomcat AJP RCE Vulnerability (Ghostcat) | 9.8 | 99% | 8009/tcp |
+| DistCC RCE Vulnerability (CVE-2004-2687) | 9.3 | 99% | 3632/tcp |
+| PostgreSQL Default Credentials (PostgreSQL Protocol) | 9.0 | 99% | 5432/tcp |
+| VNC Brute Force Login | 9.0 | 95% | 5900/tcp |
+
 
 ## Mitigation Recommendations
+In this section, I will be going over mitigation strategies to address the critical vulnerabilities found during the vulnerability assessment. All solutions are provided by OpenVAS database.
+
+> [!IMPORTANT]
+> Depending on the organization asset, not all scanned vulnerabilities need to be addressed and may need workarounds instead. Addressing vulnerabilities may result in issues with organizations operations or breaking the system. Evaluate the risks with your organization's goals before implementing mitigations to any organizational systems.
 
 #### Patch Systems
 <p> Check updates for apps and software to ensure the system is up to date with patches. It is also important to have a routine to check for OS updates. The Ubuntu OS this system is running is at EOL meaning it is no longer being supported by its developers. New vulnerabilities are found every day so its important to upgrade the system OS to a version that is being continuously updated with new security updates.</p>
 
+| Vulnerability | Patch Solution |
+| ------------- | -------- |
+| Operating System (OS) End of Life (EOL) Detection | Upgrade OS to Ubuntu version 26.04. (Latest LTS version of Ubuntu as of writing.) |
+| TWiki < 4.2.4 Multiple XSS / Command Execution Vulnerabilities | Update TWiki to version 4.2.4 or later. |
+| vsftpd Compromised Source Packages Backdoor Vulnerability | Reinstall or repair this package from vendor. Important to validate the package with its signature. |
+| Apache Tomcat AJP RCE Vulnerability (Ghostcat) | Update Apache Tomcat to version 7.0.100 or later. |
+| DistCC RCE Vulnerability | Update to latest version from vendor. |
+
 #### Hardening Techniques
-<p> Consider disabling unused ports and services. If possible uninstall them. From the nmap scan conducted in the adversary simulation, the ssh service is running in the system. Therefore, services such as rlogin and rexec should be disabled and ssh should be used alternatively. </p>
+<p> Consider disabling unused ports and services. If possible uninstall them. From the nmap scan conducted in the adversary simulation, the ssh service is running in the system. Therefore, services such as rlogin and rexec should be disabled and ssh should be used alternatively. It is also important to change default passwords on all apps and services. Not changing the passwords leaves the login vulnerable to easy access for attackers to login. </p>
+
+| Vulnerability | Hardening Solution |
+| ------------- | ------------------ |
+| The rexec service is running | Disable the rexec service. |
+| rlogin Passwordless Login | Disable the rlogin service.  |
+| MySQL / MariaDB Default Credentials | Change the default password. |
+| PostgreSQL Default Credentials | Change the default password. |
+| VNC Brute Force Login | Change the default password.  |
 
 #### Secure Coding
 
 <p> Implement appropriate controls and enforce input validation in apps. Doing this ensures proper inputs and controls are in place so that the systems ruby code is not exploited in the system. </p>
+
+| Vulnerability | Coding Solution |
+| ------------- | --------------- |
+| Distributed Ruby (dRuby/DRb) Multiple RCE Vulnerabilities | Setting $SAFE levels appropriately. | 
+
+#### Workarounds
+
+<p> Certain vulnerabilities can sometimes be already exploited. A backdoor is already installed on the system allowing the attacker to keep persistence on the system. A workaround will be needed for these cases such as conducting a deep cleanup will be needed to identify and remove the malware installed on the device. However, a total clean wipe of the system maybe necessary. </p>
+
+| Vulnerability | Workaround Solution |
+| ------------- | ------------------- |
+| Possible Backdoor: Ingreslock | A cleanup or wipe of the system is recommended. | 
+
+
+## Resources
+https://openvas.org/ <br>
+https://attack.mitre.org/ <br>
+https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html
+
