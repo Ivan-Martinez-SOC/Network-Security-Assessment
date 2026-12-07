@@ -11,6 +11,7 @@
 [Adversary Simulation](#adversary-simulation) <br>
 [Vulnerability Assessment](#vulnerability-assessment) <br>
 [Mitigation Recommendations](#mitigation-recommendations) <br>
+[Resources](#resources) <br>
 
 ## Initial Setup
 
