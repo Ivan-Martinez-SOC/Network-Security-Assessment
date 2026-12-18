@@ -1,6 +1,8 @@
 # Network Security Assessment
-#### Tools: Kali Linux, OpenVAS, Nmap, Metasploit 
 
+<p>In this project I will be conducting a network security assessment on a vulnerable server, Exploit the vulnerabilities to explore the variety of attack vectors and provide mitigation strategies to help improve the confidentiality of the server. </p>
+
+#### Tools: Kali Linux, OpenVAS, Nmap, Metasploit 
 
 > [!CAUTION]
 > The following project was conducted in a isolated controlled environment. <br>
@@ -15,7 +17,6 @@
 
 ## Initial Setup
 
-<p>In this project I will be conducting a vulnerability assessment on a vulnerable server, Exploit the vulnerabilities to explore the variety of attack vectors and provide mitigation strategies to help improve the confidentiality of the server. </p>
 <p>The system I will be using to conduct the security assessment and exploitation is a Kali Linux Virtual Machine (VM). Kali Linux can be found here: https://www.kali.org/get-kali/#kali-platforms </p>
 <p>The vulnerable system I will be using is the Metasploitable 2 testing machine created by H. D. Moore and the Metasploit team, which is part of Rapid7. The server is free and accessible here: https://docs.rapid7.com/metasploit/metasploitable-2/  </p>
 
