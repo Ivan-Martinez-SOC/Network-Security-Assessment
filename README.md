@@ -1,6 +1,6 @@
 # Network Security Assessment
 
-<p>In this project I will be conducting a network security assessment on a vulnerable server, Exploit the vulnerabilities to explore the variety of attack vectors and provide mitigation strategies to help improve the confidentiality of the server. </p>
+<p>In this project, I will be conducting a network security assessment on a vulnerable server, Exploit the vulnerabilities to explore the variety of attack vectors and provide mitigation strategies to help improve the confidentiality of the server. </p>
 
 #### Tools: Kali Linux, OpenVAS, Nmap, Metasploit 
 
